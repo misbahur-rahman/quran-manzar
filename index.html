@@ -755,13 +755,64 @@ html[data-theme="light"] .overlay .word-chip .mn{color:rgba(209,250,229,.85)}
 
 .verse-roman{margin:.8rem 0 0;line-height:1.75;font-weight:600;font-size:1.02rem;color:var(--gold,#d4af37);letter-spacing:.01em}
 .verse-card.resume-flash{border-color:rgba(212,175,55,.95);box-shadow:0 0 0 2px rgba(212,175,55,.45)}
-.tilawat-words{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;direction:rtl;margin:1rem 0}
-.tilawat-word{font-size:1.9rem;line-height:1.6;padding:.15rem .55rem;border-radius:.7rem;border:1px solid var(--border);background:rgba(255,255,255,.03)}
-.tilawat-word.ok{color:#4ade80;border-color:rgba(74,222,128,.6);background:rgba(74,222,128,.12)}
-.tilawat-word.bad{color:#f87171;border-color:rgba(248,113,113,.6);background:rgba(248,113,113,.12)}
+.tilawat-screen{background:linear-gradient(180deg,#0b4540,#07332f 55%,#04211f);
+  border:1px solid rgba(153,246,228,.25);border-radius:1.4rem;padding:1.1rem .95rem 1.25rem;
+  color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.tilawat-screen h2{color:#fff}
+.tilawat-screen .feature-lede{color:#c9efe4}
 .tilawat-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;margin:.8rem 0}
-.tilawat-row select,.tilawat-row input{padding:.6rem .8rem;border-radius:.7rem;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1rem}
-.tilawat-status{min-height:1.6em;text-align:center;font-weight:600}
+.tilawat-row select,.tilawat-row input{padding:.6rem .8rem;border-radius:.7rem;
+  border:1px solid rgba(153,246,228,.45);background:#06302c;color:#eafff8;font-size:1rem}
+.tilawat-row input::placeholder{color:#9fd8c9}
+.tilawat-screen .btn-ghost{color:#dff5ee;border-color:rgba(255,255,255,.4)}
+.tilawat-topbar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  color:#eafff8;font-weight:700;font-size:.95rem;padding:.35rem .15rem .6rem}
+.tilawat-topbar .tb-mid{color:#a7f3d0;font-weight:600}
+.tilawat-topbar .tb-dots{letter-spacing:.35em;color:#a7f3d0;font-size:.7rem}
+.mushaf-card{background:linear-gradient(180deg,#fdf8ec,#f6edd8);color:#141414;border-radius:1.2rem;
+  padding:1rem 1.1rem 1.15rem;max-height:58vh;overflow-y:auto;scroll-behavior:smooth;
+  box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 0 0 1px rgba(10,107,94,.14)}
+.mushaf-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  border-bottom:1px solid rgba(10,107,94,.18);padding-bottom:.55rem;margin-bottom:.4rem}
+.mushaf-head .mh-name{color:#6b7280;font-weight:700}
+.mushaf-head .mh-ref{color:#0a6b5e;font-weight:700}
+.mushaf-title{text-align:center;color:#0a6b5e;font-weight:800;font-size:1.25rem;margin:.35rem 0 .15rem}
+.mushaf-title .mt-ar{font-size:1.7rem;display:block;line-height:1.5}
+.mushaf-bismillah{text-align:center;font-size:1.65rem;line-height:1.9;color:#141414;margin:.2rem 0 .35rem}
+.mushaf-text{direction:rtl;text-align:justify;font-size:2rem;line-height:2.25;color:#141414}
+.mushaf-text .mw{padding:.02em .16em;border-radius:.55em;transition:background .25s ease}
+.mushaf-text .mw.passed{background:rgba(183,158,232,.20)}
+.mushaf-text .mw.cur{background:#cdbcf0;box-shadow:0 0 0 2px rgba(147,112,219,.35)}
+.mushaf-text .mw.bad{border-bottom:3px solid #e05252;border-radius:.55em .55em .15em .15em}
+.ayah-num{display:inline-flex;align-items:center;justify-content:center;min-width:1.75em;height:1.75em;
+  padding:0 .18em;margin:0 .14em;border:1.6px solid #0a6b5e;border-radius:999px;color:#0a6b5e;
+  background:rgba(10,107,94,.07);font-size:.92rem;font-weight:700;vertical-align:middle;line-height:1}
+.tilawat-micbar{display:flex;align-items:center;justify-content:center;gap:1rem;margin:1rem 0 .35rem}
+.tilawat-wave{display:flex;align-items:center;gap:3px;height:34px;opacity:.35}
+.tilawat-wave span{display:block;width:4px;border-radius:2px;background:#fff;height:30%}
+.tilawat-screen.listening .tilawat-wave{opacity:1}
+.tilawat-screen.listening .tilawat-wave span{animation:tilawatWave .9s ease-in-out infinite}
+.tilawat-wave span:nth-child(2){height:55%;animation-delay:.08s}
+.tilawat-wave span:nth-child(3){height:85%;animation-delay:.16s}
+.tilawat-wave span:nth-child(4){height:100%;animation-delay:.24s}
+.tilawat-wave span:nth-child(5){height:70%;animation-delay:.32s}
+.tilawat-wave span:nth-child(6){height:95%;animation-delay:.4s}
+.tilawat-wave span:nth-child(7){height:60%;animation-delay:.48s}
+.tilawat-wave span:nth-child(8){height:80%;animation-delay:.56s}
+.tilawat-wave span:nth-child(9){height:45%;animation-delay:.64s}
+@keyframes tilawatWave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.tilawat-mic-btn{width:66px;height:66px;border-radius:50%;border:none;cursor:pointer;flex:none;
+  background:linear-gradient(180deg,#14b8a6,#0a7c6e);color:#fff;display:flex;align-items:center;
+  justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 0 4px rgba(153,246,228,.22)}
+.tilawat-screen.listening .tilawat-mic-btn{background:linear-gradient(180deg,#f87171,#dc2626);
+  box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 0 6px rgba(248,113,113,.3)}
+.tilawat-mic-label{color:#eafff8;font-weight:700;font-size:.95rem}
+.tilawat-status{min-height:1.6em;text-align:center;font-weight:600;color:#eafff8;margin:.45rem 0 0}
+.tilawat-heard{min-height:1.4em;text-align:center;color:#a7f3d0;font-size:.95rem;margin:.15rem 0 0}
+.tilawat-galti{text-align:center;color:#ffd7d7;font-size:.92rem;margin:.5rem 0 0;line-height:1.9}
+.tilawat-galti .g-chip{display:inline-block;border:1px solid rgba(248,113,113,.55);
+  background:rgba(220,38,38,.16);border-radius:999px;padding:.08rem .65rem;margin:.12rem}
+@media (max-width:560px){.mushaf-text{font-size:1.72rem;line-height:2.15}}
 </style>
 
 </head>
@@ -3206,27 +3257,33 @@ function newScreensHtml(){
       '<span class="switch' + (state.settings.ramadanMode?' on':'') + '" aria-hidden="true"></span></button>' +
     '<p class="feature-lede" style="margin-top:.9rem">Chaand dekhne par Ramadan ki tareekh ek din aage-peeche ho sakti hai. Apni masjid ke elaan ko hi pakka mano.</p>' +
   '</section></div>';
-  /* ---- TILAWAT CHECK ---- */
+  /* ---- TILAWAT CHECK (video jaisa mushaf interface) ---- */
   html += '<div class="screen feature-screen" data-screen="tilawat-check">' +
-  '<section id="tilawat-check" class="feature-card" aria-label="Tilawat Check">' +
+  '<section id="tilawat-check" class="tilawat-screen" aria-label="Tilawat Check">' +
     '<h2>' + icon('headphones',22) + 'Tilawat Check</h2>' +
-    '<p class="feature-lede">Surah chuno, mic dabao aur ayah zor se padho. App sunegi — sahi shabd hara, galat laal hoga. Line sahi padhte hi agli line khud aa jayegi; galat ho to wahi line dobara padhni hogi.</p>' +
+    '<p class="feature-lede">Surah chuno, mic ek baar dabao aur padhte raho — halka baingani highlight shabd-dar-shabd tumhari awaaz ke saath chalega, ayah ke baad ayah khud. Galat shabd ke neeche laal rekha aa jayegi, flow rukega nahi.</p>' +
     '<div class="tilawat-row"><label>Surah <select id="tilawat-surah" aria-label="Tilawat ke liye surah chuno"></select></label>' +
-    '<span class="pill-gold" id="tilawat-ref">—</span></div>' +
-    '<div id="tilawat-body"><p class="feature-lede">Ayah aa rahi hai…</p></div>' +
-    '<p class="tilawat-status" id="tilawat-status" role="status"></p>' +
-    '<div class="tilawat-row">' +
-      '<button type="button" class="btn-gold" id="tilawat-mic">' + icon('play',18) + 'Mic se padho</button>' +
-      '<button type="button" class="btn-ghost" id="tilawat-prev">Pichhli ayah</button>' +
-      '<button type="button" class="btn-ghost" id="tilawat-next">Agli ayah</button>' +
+    '<button type="button" class="btn-ghost" id="tilawat-restart">Dobara shuru karo</button></div>' +
+    '<div class="tilawat-topbar" id="tilawat-topbar"><span>112 · Al-Ikhlas</span>' +
+    '<span class="tb-mid">Juz 30 · Page 604</span><span class="tb-dots" aria-hidden="true">●●●</span></div>' +
+    '<div id="tilawat-body"><div class="mushaf-card"><p style="text-align:center;color:#6b7280">Surah aa rahi hai…</p></div></div>' +
+    '<div class="tilawat-micbar">' +
+      '<div class="tilawat-wave" id="tilawat-wave" aria-hidden="true">' +
+      '<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
+      '<button type="button" class="tilawat-mic-btn" id="tilawat-mic" aria-label="Mic se padho">' +
+      '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>' +
+      '<span class="tilawat-mic-label" id="tilawat-mic-label">Mic dabao aur padho</span>' +
     '</div>' +
+    '<p class="tilawat-status" id="tilawat-status" role="status"></p>' +
+    '<p class="tilawat-heard" id="tilawat-heard" dir="rtl" lang="ar"></p>' +
+    '<div class="tilawat-galti" id="tilawat-galti"></div>' +
     '<div class="tilawat-row">' +
       '<input id="tilawat-type" type="text" placeholder="Mic na ho to yahan Arabic ya Roman mein likh kar check karo" aria-label="Likh kar tilawat check karo" style="flex:1;min-width:14rem">' +
       '<button type="button" class="btn-ghost" id="tilawat-type-btn">Check karo</button>' +
     '</div>' +
     '<div class="tilawat-row">' +
-      '<button type="button" class="btn-ghost" id="tilawat-demo-ok">Demo: sahi padhai</button>' +
-      '<button type="button" class="btn-ghost" id="tilawat-demo-bad">Demo: galat padhai</button>' +
+      '<button type="button" class="btn-ghost" id="tilawat-demo-ok">▶ Demo chalao</button>' +
+      '<button type="button" class="btn-ghost" id="tilawat-demo-bad">Demo: galti wali padhai</button>' +
     '</div>' +
     '<p class="feature-lede">Note: mic se sunna Chrome browser mein sabse achha chalta hai. App ke andar mic sunna har phone par kaam nahi karta — wahan likh kar check ya demo use karo.</p>' +
   '</section></div>';
@@ -3793,8 +3850,10 @@ function stopSleep(finished){
     }
   }
 }
-/* ================= Tilawat Check ================= */
-var tilawatState = {surah:1, ayah:1, verse:null, recog:null, listening:false, wantListen:false, done:[], buffer:''};
+/* ================= Tilawat Check (mushaf highlight) ================= */
+var tilawatState = {surah:112, verses:null, words:[], idx:0, previewIdx:0,
+  recog:null, listening:false, wantListen:false, buffer:'', mistakes:{},
+  mistakeList:[], demoTimer:null, finished:false};
 function normArabic(t){
   return String(t||'')
     .replace(/\u0670/g,'\u0627').replace(/[\u064B-\u0652\u0640\u06D6-\u06ED]/g,'')
@@ -3811,110 +3870,203 @@ function tilawatStatus(msg){
   var el = document.getElementById('tilawat-status');
   if(el) el.textContent = msg;
 }
-function tilawatCardHtml(surah, ayah, verse, results, isDone){
-  var meta = surahMeta(surah);
-  return '<div class="tilawat-card" style="border:1px solid '+(isDone?'rgba(74,222,128,.55)':'var(--border)')+
-    ';border-radius:1rem;padding:.9rem;margin:.7rem 0;background:'+(isDone?'rgba(74,222,128,.07)':'rgba(255,255,255,.02)')+'">' +
-    '<p style="margin:0 0 .3rem;font-weight:700">'+esc(meta?meta.name:'Surah '+surah)+' · '+surah+':'+ayah+
-    (isDone?' <span style="color:#4ade80">✓ Ho gayi</span>':'')+'</p>' +
-    '<div class="tilawat-words" dir="rtl" lang="ar">' +
-    verse.words.map(function(w,i){
-      var cls = results ? (results[i] ? ' ok' : ' bad') : '';
-      return '<span class="tilawat-word font-quran'+cls+'"'+(isDone?'':' data-tw="'+i+'"')+'>'+esc(w.ar)+'</span>';
-    }).join('') + '</div>' +
-    romanLineHtml(verse, true) +
-    (verse.hindi ? '<p class="daily-hindi" style="text-align:center;margin-top:.6rem">'+esc(verse.hindi)+'</p>' : '') +
-    '</div>';
+function arabicDigits(n){
+  return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+}
+function tilawatJuz(surah){
+  var starts = [[78,30],[67,29],[58,28],[52,27],[46,26],[42,25],[40,24],[37,23],
+    [34,22],[30,21],[28,20],[25,19],[23,18],[21,17],[19,16],[17,15],[15,14],
+    [13,13],[12,12],[10,11],[9,10],[8,9],[7,8],[6,7],[5,6],[4,4],[3,3],[1,1]];
+  for(var i=0;i<starts.length;i++) if(surah >= starts[i][0]) return starts[i][1];
+  return 1;
+}
+function tilawatPage(surah){
+  return ({112:604,113:604,114:604})[surah] || null;
 }
 function renderTilawat(){
   var body = document.getElementById('tilawat-body');
   if(!body) return;
-  var html = tilawatState.done.map(function(d){
-    return tilawatCardHtml(d.surah, d.ayah, d.verse, d.results, true);
-  }).join('');
-  if(tilawatState.verse)
-    html += tilawatCardHtml(tilawatState.surah, tilawatState.ayah, tilawatState.verse, null, false);
-  body.innerHTML = html || '<p class="feature-lede">Ayah aa rahi hai…</p>';
-  var cur = body.querySelector('.tilawat-card:last-child');
-  if(cur && tilawatState.done.length) cur.scrollIntoView({behavior:'smooth', block:'center'});
+  var meta = surahMeta(tilawatState.surah);
+  var name = meta ? meta.name : 'Surah ' + tilawatState.surah;
+  var total = meta ? meta.verses : (tilawatState.verses ? tilawatState.verses.length : 0);
+  var top = document.getElementById('tilawat-topbar');
+  if(top){
+    var page = tilawatPage(tilawatState.surah);
+    top.innerHTML = '<span>' + tilawatState.surah + ' · ' + esc(name) + '</span>' +
+      '<span class="tb-mid">Juz ' + tilawatJuz(tilawatState.surah) +
+      (page ? ' · Page ' + page : '') + '</span>' +
+      '<span class="tb-dots" aria-hidden="true">●●●</span>';
+  }
+  if(!tilawatState.verses){
+    body.innerHTML = '<div class="mushaf-card"><p style="text-align:center;color:#6b7280">Surah aa rahi hai…</p></div>';
+    return;
+  }
+  var flat = 0;
+  var text = tilawatState.verses.map(function(verse, vi){
+    var ws = verse.words.map(function(w){
+      var i = flat++;
+      return '<span class="mw font-quran" data-mw="' + i + '">' + esc(w.ar) + '</span>';
+    }).join(' ');
+    return ws + ' <span class="ayah-num" aria-label="Ayah ' + (vi+1) + '">' +
+      arabicDigits(vi+1) + '</span>';
+  }).join(' ');
+  body.innerHTML = '<div class="mushaf-card" id="mushaf-card">' +
+    '<div class="mushaf-head"><span class="mh-name">' + esc(name) + '</span>' +
+    '<span class="mh-ref">' + tilawatState.surah + ' | ' + total + '</span></div>' +
+    '<div class="mushaf-title"><span class="mt-ar font-quran" dir="rtl" lang="ar">' +
+    esc(meta ? meta.nameArabic : '') + '</span>' + esc(name) + '</div>' +
+    ((meta && meta.bismillahPre && tilawatState.surah !== 1)
+      ? '<p class="mushaf-bismillah font-quran" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>' : '') +
+    '<p class="mushaf-text" dir="rtl" lang="ar">' + text + '</p></div>';
+  paintTilawat();
+  renderGalti();
 }
-function loadTilawat(surah, ayah, keepDone){
-  if(!keepDone) tilawatState.done = [];
-  tilawatState.surah = surah; tilawatState.ayah = ayah; tilawatState.verse = null; tilawatState.buffer = '';
-  var ref = document.getElementById('tilawat-ref');
-  var meta = surahMeta(surah);
-  if(ref) ref.textContent = (meta?meta.name:'Surah '+surah)+' · '+surah+':'+ayah;
+function renderGalti(){
+  var el = document.getElementById('tilawat-galti');
+  if(!el) return;
+  if(!tilawatState.mistakeList.length){ el.innerHTML = ''; return; }
+  el.innerHTML = 'Galtiyan: ' + tilawatState.mistakeList.map(function(m){
+    return '<span class="g-chip"><span dir="rtl" lang="ar">' + esc(m.ar) + '</span> · ayah ' + m.ayah + '</span>';
+  }).join('');
+}
+function paintTilawat(){
+  var cur = Math.max(tilawatState.idx, tilawatState.previewIdx || 0);
+  document.querySelectorAll('[data-mw]').forEach(function(el){
+    var i = +el.getAttribute('data-mw');
+    el.classList.toggle('cur', i === cur && !tilawatState.finished);
+    el.classList.toggle('passed', i < cur);
+    el.classList.toggle('bad', !!tilawatState.mistakes[i]);
+  });
+  var card = document.getElementById('mushaf-card');
+  var el = document.querySelector('[data-mw="' + cur + '"]');
+  if(card && el){
+    var top = el.offsetTop, bottom = top + el.offsetHeight;
+    if(top < card.scrollTop + 40 || bottom > card.scrollTop + card.clientHeight - 40)
+      card.scrollTo({top: Math.max(0, top - card.clientHeight/2), behavior:'smooth'});
+  }
+}
+function markMistake(i, heard){
+  if(tilawatState.mistakes[i]) return;
+  tilawatState.mistakes[i] = true;
+  var w = tilawatState.words[i];
+  if(w) tilawatState.mistakeList.push({ar:w.ar, ayah:w.ayah, heard:heard || ''});
+  renderGalti();
+}
+function looseAr(x){ return x.replace(/\u0627/g,''); }
+function wordMatch(spoken, target, isArabic){
+  if(!spoken || !target) return false;
+  if(spoken === target) return true;
+  if(isArabic && looseAr(spoken) === looseAr(target)) return true;
+  /* halki fuzzy: ek akshar ka farq, lambe shabd par */
+  if(Math.min(spoken.length, target.length) >= 4 &&
+     Math.abs(spoken.length - target.length) <= 1){
+    var diff = 0, a = spoken, b = target;
+    if(a.length > b.length){ var t = a; a = b; b = t; }
+    var j = 0;
+    for(var i=0;i<a.length;i++){
+      if(a[i] === b[j]) j++;
+      else { diff++; if(diff > 1) return false; if(a.length === b.length) j++; }
+    }
+    return diff <= 1;
+  }
+  return false;
+}
+var BISMILLAH_WORDS = {'بسم':1,'الله':1,'الرحمن':1,'الرحيم':1};
+function feedTilawat(spoken, commit){
+  if(!tilawatState.words.length){
+    if(commit) tilawatState.buffer += ' ' + spoken;
+    return;
+  }
+  var isArabic = /[\u0600-\u06FF]/.test(spoken || '');
+  var spokenWords = (isArabic ? normArabic(spoken) : normRoman(spoken))
+    .split(' ').filter(Boolean);
+  var idx = commit ? tilawatState.idx : Math.max(tilawatState.idx, tilawatState.previewIdx || 0);
+  var total = tilawatState.words.length;
+  spokenWords.forEach(function(sw){
+    if(idx >= total) return;
+    if(idx === 0 && isArabic && BISMILLAH_WORDS[sw] &&
+       normArabic(tilawatState.words[0].ar) !== sw) return;
+    var found = -1;
+    for(var k=idx;k<Math.min(total, idx+4);k++){
+      var target = isArabic ? tilawatState.words[k].normAr : tilawatState.words[k].normTr;
+      if(wordMatch(sw, target, isArabic)){ found = k; break; }
+    }
+    if(found >= 0){
+      if(commit) for(var s=idx;s<found;s++) markMistake(s, '');
+      idx = found + 1;
+    } else if(commit){
+      /* galat shabd: laal rekha, flow aage badhta rahega */
+      markMistake(idx, sw);
+      idx = idx + 1;
+    }
+    /* interim par galat shabd par kuch nahi — pakka result aane do */
+  });
+  if(commit){
+    tilawatState.idx = idx;
+    tilawatState.previewIdx = idx;
+  } else {
+    tilawatState.previewIdx = idx;
+  }
+  paintTilawat();
+  if(commit && tilawatState.idx >= total && !tilawatState.finished) finishTilawat();
+}
+function finishTilawat(){
+  tilawatState.finished = true;
+  stopTilawatDemo();
+  var total = tilawatState.words.length || 1;
+  var galti = Object.keys(tilawatState.mistakes).length;
+  var pct = Math.round((total - galti) / total * 100);
+  tilawatStatus('Surah poori ho gayi. MashaAllah! ' + pct + '% sahi' +
+    (galti ? ' — ' + galti + ' shabd par galti hui, neeche dekho.' : ' — ek bhi galti nahi!'));
+  stopTilawatMic();
+  paintTilawat();
+}
+function loadTilawat(surah){
+  stopTilawatDemo();
+  tilawatState.surah = surah;
+  tilawatState.verses = null;
+  tilawatState.words = [];
+  tilawatState.idx = 0;
+  tilawatState.previewIdx = 0;
+  tilawatState.mistakes = {};
+  tilawatState.mistakeList = [];
+  tilawatState.finished = false;
   renderTilawat();
   loadSurah(surah).then(function(data){
-    if(tilawatState.surah !== surah || tilawatState.ayah !== ayah) return;
-    var verse = data.verses[ayah-1];
-    if(!verse){ tilawatStatus('Ye ayah nahi mili.'); return; }
-    tilawatState.verse = verse;
+    if(tilawatState.surah !== surah) return;
+    tilawatState.verses = data.verses;
+    tilawatState.words = [];
+    data.verses.forEach(function(verse, vi){
+      verse.words.forEach(function(w){
+        tilawatState.words.push({ar:w.ar, tr:w.tr || '', ayah:vi+1,
+          normAr:normArabic(w.ar), normTr:normRoman(w.tr || '')});
+      });
+    });
     renderTilawat();
-    tilawatStatus(tilawatState.wantListen ? 'Sun raha hoon… padhte raho, agli ayah khud neeche aayegi.'
-      : 'Mic ek baar dabao aur padhte raho — ayah ke baad ayah khud neeche aati rahegi.');
-    if(tilawatState.buffer.trim()) checkTilawat(tilawatState.buffer, false, true);
-  }).catch(function(){
-    tilawatStatus('Ayah nahi aayi — internet check karke dobara try karo.');
-  });
-}
-function scoreTilawat(spoken){
-  var verse = tilawatState.verse;
-  var isArabic = /[\u0600-\u06FF]/.test(spoken||'');
-  var spokenWords = (isArabic ? normArabic(spoken) : normRoman(spoken)).split(' ').filter(Boolean);
-  var targets = verse.words.map(function(w){
-    return isArabic ? normArabic(w.ar) : normRoman(w.tr||'');
-  });
-  var used = {}, matched = 0, results = [];
-  targets.forEach(function(t){
-    var ok = false;
-    if(t){
-      for(var i=0;i<spokenWords.length;i++){
-        var loose = function(x){ return x.replace(/\u0627/g,''); };
-        if(!used[i] && (spokenWords[i] === t || loose(spokenWords[i]) === loose(t))){
-          used[i]=true; ok=true; break; }
-      }
+    tilawatStatus(tilawatState.wantListen
+      ? 'Sun raha hoon… padhte raho, highlight tumhari awaaz ke saath chalega.'
+      : 'Mic ek baar dabao aur padhte raho — highlight shabd-dar-shabd chalega.');
+    if(tilawatState.buffer.trim()){
+      var buf = tilawatState.buffer; tilawatState.buffer = '';
+      feedTilawat(buf, true);
     }
-    results.push(ok);
-    if(ok) matched++;
+  }).catch(function(){
+    tilawatStatus('Surah nahi aayi — internet check karke dobara try karo.');
   });
-  var total = targets.filter(Boolean).length || 1;
-  return {results:results, matched:matched, total:total,
-    need:Math.max(1, Math.ceil(total*0.8)), pct:Math.round(matched/total*100)};
 }
-function advanceTilawat(sc){
-  tilawatState.done.push({surah:tilawatState.surah, ayah:tilawatState.ayah,
-    verse:tilawatState.verse, results:sc.results});
-  var meta = surahMeta(tilawatState.surah);
-  if(meta && tilawatState.ayah < meta.verses){
-    tilawatStatus('Ayah '+tilawatState.ayah+' ho gayi ('+sc.pct+'% sahi) — agli ayah khud neeche aa gayi, padhte raho.');
-    loadTilawat(tilawatState.surah, tilawatState.ayah + 1, true);
-  } else {
-    tilawatState.verse = null; renderTilawat();
-    tilawatStatus('Surah poori ho gayi. MashaAllah!');
-    stopTilawatMic();
-  }
-}
-function checkTilawat(spoken, forceAdvance, fromBuffer){
-  if(!tilawatState.verse){ if(!fromBuffer) tilawatState.buffer = spoken; return; }
-  var sc = scoreTilawat(spoken);
-  document.querySelectorAll('[data-tw]').forEach(function(el){
-    var i = +el.getAttribute('data-tw');
-    el.classList.toggle('ok', !!sc.results[i]);
-    el.classList.toggle('bad', !sc.results[i]);
-  });
-  if(sc.matched >= sc.need || forceAdvance){
-    tilawatState.buffer = '';
-    advanceTilawat(sc);
-  } else {
-    tilawatStatus('Abhi '+sc.pct+'% sahi hai — laal shabd dekh kar yehi ayah phir padho, sun raha hoon.');
-  }
+function setTilawatListeningUI(on){
+  var sec = document.getElementById('tilawat-check');
+  if(sec) sec.classList.toggle('listening', !!on);
+  var label = document.getElementById('tilawat-mic-label');
+  if(label) label.textContent = on ? 'Sun raha hoon… band karne ke liye dabao' : 'Mic dabao aur padho';
+  var btn = document.getElementById('tilawat-mic');
+  if(btn) btn.setAttribute('aria-label', on ? 'Sunna band karo' : 'Mic se padho');
 }
 function stopTilawatMic(){
   tilawatState.wantListen = false;
+  tilawatState.listening = false;
   if(tilawatState.recog){ try{ tilawatState.recog.stop(); }catch(e){} }
-  var btn = document.getElementById('tilawat-mic');
-  if(btn) btn.innerHTML = icon('play',18) + 'Mic se padho';
+  setTilawatListeningUI(false);
 }
 function startTilawatMic(){
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -3922,6 +4074,7 @@ function startTilawatMic(){
     tilawatStatus('Is browser/app mein mic se sunna available nahi hai — Chrome mein kholo, ya neeche likh kar check karo.');
     return;
   }
+  stopTilawatDemo();
   tilawatState.wantListen = true;
   var recog = new SR();
   tilawatState.recog = recog;
@@ -3931,18 +4084,21 @@ function startTilawatMic(){
   recog.maxAlternatives = 1;
   recog.onstart = function(){
     tilawatState.listening = true;
-    var btn = document.getElementById('tilawat-mic');
-    if(btn) btn.innerHTML = icon('pause',18) + 'Sunna band karo';
-    tilawatStatus('Sun raha hoon… padhte raho, ayah ke baad ayah khud neeche aayegi.');
+    setTilawatListeningUI(true);
+    tilawatStatus('Sun raha hoon… padhte raho, highlight tumhari awaaz ke saath chalega.');
   };
   recog.onresult = function(e){
     var interim = '';
     for(var i=e.resultIndex;i<e.results.length;i++){
-      if(e.results[i].isFinal) tilawatState.buffer += e.results[i][0].transcript + ' ';
-      else interim += e.results[i][0].transcript;
+      var transcript = e.results[i][0].transcript;
+      if(e.results[i].isFinal) feedTilawat(transcript, true);
+      else interim += transcript;
     }
-    if(tilawatState.buffer.trim()) checkTilawat(tilawatState.buffer, false, true);
-    else if(interim) tilawatStatus('Suna: ' + interim);
+    if(interim){
+      feedTilawat(interim, false);
+      var heard = document.getElementById('tilawat-heard');
+      if(heard) heard.textContent = interim;
+    }
   };
   recog.onerror = function(e){
     if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){
@@ -3961,6 +4117,33 @@ function startTilawatMic(){
     if(tilawatState.wantListen) setTimeout(startTilawatMic, 600);
   }
 }
+function stopTilawatDemo(){
+  if(tilawatState.demoTimer){ clearInterval(tilawatState.demoTimer); tilawatState.demoTimer = null; }
+  var sec = document.getElementById('tilawat-check');
+  if(sec && !tilawatState.wantListen) sec.classList.remove('listening');
+}
+function startTilawatDemo(withMistakes){
+  if(!tilawatState.words.length){ tilawatStatus('Surah aa rahi hai, ek pal ruko…'); return; }
+  stopTilawatMic();
+  stopTilawatDemo();
+  if(tilawatState.finished || tilawatState.idx >= tilawatState.words.length){
+    tilawatState.idx = 0; tilawatState.previewIdx = 0;
+    tilawatState.mistakes = {}; tilawatState.mistakeList = [];
+    tilawatState.finished = false; renderGalti();
+  }
+  var sec = document.getElementById('tilawat-check');
+  if(sec) sec.classList.add('listening');
+  tilawatStatus('Demo chal raha hai — highlight shabd-dar-shabd aage badh raha hai.');
+  paintTilawat();
+  tilawatState.demoTimer = setInterval(function(){
+    if(tilawatState.idx >= tilawatState.words.length){ stopTilawatDemo(); return; }
+    if(withMistakes && tilawatState.idx % 4 === 3) markMistake(tilawatState.idx, '');
+    tilawatState.idx++;
+    tilawatState.previewIdx = tilawatState.idx;
+    paintTilawat();
+    if(tilawatState.idx >= tilawatState.words.length) finishTilawat();
+  }, 650);
+}
 function bindTilawat(){
   var sel = document.getElementById('tilawat-surah');
   if(!sel || sel.getAttribute('data-bound')) return;
@@ -3968,38 +4151,27 @@ function bindTilawat(){
   sel.innerHTML = state.surahs.map(function(sm){
     return '<option value="'+sm.id+'">'+sm.id+'. '+esc(sm.name)+'</option>';
   }).join('');
-  var startSurah = state.lastRead.surah || 1;
-  sel.value = String(startSurah);
-  sel.addEventListener('change', function(){ loadTilawat(+sel.value, 1); });
-  document.getElementById('tilawat-prev').addEventListener('click', function(){
-    if(tilawatState.ayah > 1) loadTilawat(tilawatState.surah, tilawatState.ayah - 1);
-  });
-  document.getElementById('tilawat-next').addEventListener('click', function(){
-    var meta = surahMeta(tilawatState.surah);
-    if(meta && tilawatState.ayah < meta.verses)
-      loadTilawat(tilawatState.surah, tilawatState.ayah + 1);
+  sel.value = '112';
+  sel.addEventListener('change', function(){ loadTilawat(+sel.value); });
+  document.getElementById('tilawat-restart').addEventListener('click', function(){
+    loadTilawat(tilawatState.surah);
   });
   document.getElementById('tilawat-type-btn').addEventListener('click', function(){
     var v = document.getElementById('tilawat-type').value;
-    if(v.trim()){ checkTilawat(v, true); document.getElementById('tilawat-type').value=''; }
+    if(v.trim()){ feedTilawat(v, true); document.getElementById('tilawat-type').value=''; }
     else tilawatStatus('Pehle kuch likho, phir check karo.');
   });
   document.getElementById('tilawat-demo-ok').addEventListener('click', function(){
-    if(tilawatState.verse)
-      checkTilawat(tilawatState.verse.words.map(function(w){ return w.ar; }).join(' '), true);
+    startTilawatDemo(false);
   });
   document.getElementById('tilawat-demo-bad').addEventListener('click', function(){
-    if(tilawatState.verse){
-      var half = Math.max(1, Math.floor(tilawatState.verse.words.length/2));
-      checkTilawat(tilawatState.verse.words.slice(0,half)
-        .map(function(w){ return w.ar; }).join(' '), true);
-    }
+    startTilawatDemo(true);
   });
   document.getElementById('tilawat-mic').addEventListener('click', function(){
     if(tilawatState.wantListen){ stopTilawatMic(); tilawatStatus('Sunna band ho gaya.'); }
     else startTilawatMic();
   });
-  loadTilawat(startSurah, 1);
+  loadTilawat(112);
 }
 function bindFeatures(){
   document.querySelectorAll('[data-mood]').forEach(function(b){
