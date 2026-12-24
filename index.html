@@ -299,7 +299,7 @@ aside.ayah-index .lbl{margin:.75rem 0 0;font-size:.7rem;font-weight:700;letter-s
 .mini-btn{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:999px;background:var(--surface-2);color:var(--accent)}
 .mini-btn.play{background:var(--accent);color:var(--on-accent)}
 .mini-btn.marked{background:var(--gold-soft);color:var(--gold)}
-.scene-strip{position:relative;display:block;width:100%;margin-bottom:.75rem;overflow:hidden;border-radius:1rem;
+.scene-strip{display:none!important;position:relative;display:block;width:100%;margin-bottom:.75rem;overflow:hidden;border-radius:1rem;
   text-align:left;border:1px solid rgba(255,255,255,.1);padding:0}
 .scene-strip canvas{display:block;width:100%;height:8.5rem}
 .scene-strip .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%,rgba(0,0,0,.2))}
@@ -2410,7 +2410,7 @@ function headerHtml(current, screen){
   }).join('');
   var appDl = (typeof location!=='undefined' && location.protocol==='file:') ? '' :
     '<div style="background:linear-gradient(90deg,#0b3d2e,#14532d);border-bottom:1px solid rgba(212,175,55,.6);text-align:center;padding:.55rem .75rem">' +
-    '<a href="https://github.com/misbahur-rahman/quran-manzar/releases/download/v2.2/Quran-Manzar.apk" download="Quran-Manzar.apk" style="display:inline-block;background:linear-gradient(180deg,#f0d27a,#d4af37);color:#1a1405;font-weight:800;font-size:.95rem;line-height:1.2;padding:.6rem 1.1rem;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)">\uD83D\uDCF1 App Download Karo (7 MB, Offline)</a>' +
+    '<a href="https://github.com/misbahur-rahman/quran-manzar/releases/download/v2.3/Quran-Manzar.apk" download="Quran-Manzar.apk" style="display:inline-block;background:linear-gradient(180deg,#f0d27a,#d4af37);color:#1a1405;font-weight:800;font-size:.95rem;line-height:1.2;padding:.6rem 1.1rem;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)">\uD83D\uDCF1 App Download Karo (7 MB, Offline)</a>' +
     '<span style="display:block;color:#e8dfc3;font-size:.75rem;margin-top:.3rem">Android app \u2014 poora Quran bina internet ke chalega</span></div>';
   return appDl + '<div class="appbar"><header class="site"><div class="wrap header-in">'+
     '<button type="button" class="brand" data-nav="home" aria-label="Quran Manzar — Surah wali front screen par jao">'+
@@ -3550,12 +3550,6 @@ function verseMiniHtml(surah, ayah, verse, meta, dilBaat, extraBtn){
   var scene = sceneForVerse(verse, surah);
   var sm = SCENE_META[scene.category];
   return '<div class="verse-mini">'+
-    '<button type="button" class="scene-strip" data-manzar="'+surah+':'+ayah+'" '+
-      'aria-label="Ayat ka manzar: '+esc(sm.hi)+'">'+
-      sceneVideoHtml(scene.category, surah*1000+ayah, null, scene.variant)+
-      '<span class="shade"></span><span class="cap"><span class="scene-chip glass">'+
-      '<span class="dot" style="background:'+sm.grad+'">'+icon('sparkle',13)+'</span>'+esc(sm.hi)+'</span>'+
-      '<span style="flex:1"></span><span class="pill-gold">'+esc(meta?meta.name:'Surah '+surah)+' · '+surah+':'+ayah+'</span></span></button>'+
     '<div class="verse-mini-in">'+
       (dilBaat ? '<p class="dil-baat">'+esc(dilBaat)+'</p>' : '')+
       wordsHtml(verse,{surah:surah,animate:true,scale:1.02})+
@@ -3563,7 +3557,6 @@ function verseMiniHtml(surah, ayah, verse, meta, dilBaat, extraBtn){
       (verse.hindi ? '<p class="daily-hindi" style="margin-top:.75rem">'+esc(verse.hindi)+'</p>' : '')+
       '<div class="mini-cta">'+
         '<button type="button" class="btn-gold" data-mini-play="'+surah+':'+ayah+'">'+icon('play',17)+'Suno</button>'+
-        '<button type="button" class="btn-ghost" data-manzar="'+surah+':'+ayah+'">'+icon('eye',17)+'Manzar</button>'+
         '<button type="button" class="btn-ghost" data-open-surah="'+surah+'" data-open-ayah="'+ayah+'">Poori surah '+icon('arrowR',16)+'</button>'+
         '<button type="button" class="btn-ghost" data-share-card="'+surah+':'+ayah+'">'+icon('share',16)+'Tasveer bhejo</button>'+
         (extraBtn||'')+
@@ -3617,11 +3610,6 @@ function loadMinute(){
     var scene = sceneForVerse(verse, pick[0]);
     var sm = SCENE_META[scene.category];
     box.innerHTML = '<div class="minute-card">'+
-      '<button type="button" class="scene-strip" data-manzar="'+pick[0]+':'+pick[1]+'" aria-label="Ayat ka manzar: '+esc(sm.hi)+'">'+
-        sceneVideoHtml(scene.category, pick[0]*1000+pick[1], null, scene.variant)+
-        '<span class="shade"></span><span class="cap"><span class="scene-chip glass">'+
-        '<span class="dot" style="background:'+sm.grad+'">'+icon('sparkle',13)+'</span>'+esc(sm.hi)+'</span>'+
-        '<span style="flex:1"></span><span class="pill-gold">'+esc(data.meta.name)+' · '+pick[0]+':'+pick[1]+'</span></span></button>'+
       '<div class="minute-in">'+
         wordsHtml(verse,{surah:pick[0],animate:true,scale:1.05})+
         romanLineHtml(verse)+
@@ -3806,7 +3794,7 @@ function stopSleep(finished){
   }
 }
 /* ================= Tilawat Check ================= */
-var tilawatState = {surah:1, ayah:1, verse:null, recog:null, listening:false};
+var tilawatState = {surah:1, ayah:1, verse:null, recog:null, listening:false, wantListen:false, done:[], buffer:''};
 function normArabic(t){
   return String(t||'')
     .replace(/\u0670/g,'\u0627').replace(/[\u064B-\u0652\u0640\u06D6-\u06ED]/g,'')
@@ -3823,33 +3811,55 @@ function tilawatStatus(msg){
   var el = document.getElementById('tilawat-status');
   if(el) el.textContent = msg;
 }
-function loadTilawat(surah, ayah){
-  tilawatState.surah = surah; tilawatState.ayah = ayah;
+function tilawatCardHtml(surah, ayah, verse, results, isDone){
+  var meta = surahMeta(surah);
+  return '<div class="tilawat-card" style="border:1px solid '+(isDone?'rgba(74,222,128,.55)':'var(--border)')+
+    ';border-radius:1rem;padding:.9rem;margin:.7rem 0;background:'+(isDone?'rgba(74,222,128,.07)':'rgba(255,255,255,.02)')+'">' +
+    '<p style="margin:0 0 .3rem;font-weight:700">'+esc(meta?meta.name:'Surah '+surah)+' · '+surah+':'+ayah+
+    (isDone?' <span style="color:#4ade80">✓ Ho gayi</span>':'')+'</p>' +
+    '<div class="tilawat-words" dir="rtl" lang="ar">' +
+    verse.words.map(function(w,i){
+      var cls = results ? (results[i] ? ' ok' : ' bad') : '';
+      return '<span class="tilawat-word font-quran'+cls+'"'+(isDone?'':' data-tw="'+i+'"')+'>'+esc(w.ar)+'</span>';
+    }).join('') + '</div>' +
+    romanLineHtml(verse, true) +
+    (verse.hindi ? '<p class="daily-hindi" style="text-align:center;margin-top:.6rem">'+esc(verse.hindi)+'</p>' : '') +
+    '</div>';
+}
+function renderTilawat(){
   var body = document.getElementById('tilawat-body');
+  if(!body) return;
+  var html = tilawatState.done.map(function(d){
+    return tilawatCardHtml(d.surah, d.ayah, d.verse, d.results, true);
+  }).join('');
+  if(tilawatState.verse)
+    html += tilawatCardHtml(tilawatState.surah, tilawatState.ayah, tilawatState.verse, null, false);
+  body.innerHTML = html || '<p class="feature-lede">Ayah aa rahi hai…</p>';
+  var cur = body.querySelector('.tilawat-card:last-child');
+  if(cur && tilawatState.done.length) cur.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function loadTilawat(surah, ayah, keepDone){
+  if(!keepDone) tilawatState.done = [];
+  tilawatState.surah = surah; tilawatState.ayah = ayah; tilawatState.verse = null; tilawatState.buffer = '';
   var ref = document.getElementById('tilawat-ref');
   var meta = surahMeta(surah);
   if(ref) ref.textContent = (meta?meta.name:'Surah '+surah)+' · '+surah+':'+ayah;
-  if(body) body.innerHTML = '<p class="feature-lede">Ayah aa rahi hai…</p>';
+  renderTilawat();
   loadSurah(surah).then(function(data){
     if(tilawatState.surah !== surah || tilawatState.ayah !== ayah) return;
     var verse = data.verses[ayah-1];
     if(!verse){ tilawatStatus('Ye ayah nahi mili.'); return; }
     tilawatState.verse = verse;
-    if(body) body.innerHTML =
-      '<div class="tilawat-words" dir="rtl" lang="ar">' +
-      verse.words.map(function(w,i){
-        return '<span class="tilawat-word font-quran" data-tw="'+i+'">'+esc(w.ar)+'</span>';
-      }).join('') + '</div>' +
-      romanLineHtml(verse, true) +
-      (verse.hindi ? '<p class="daily-hindi" style="text-align:center;margin-top:.6rem">'+esc(verse.hindi)+'</p>' : '');
-    tilawatStatus('Mic dabao aur ye ayah padho.');
+    renderTilawat();
+    tilawatStatus(tilawatState.wantListen ? 'Sun raha hoon… padhte raho, agli ayah khud neeche aayegi.'
+      : 'Mic ek baar dabao aur padhte raho — ayah ke baad ayah khud neeche aati rahegi.');
+    if(tilawatState.buffer.trim()) checkTilawat(tilawatState.buffer, false, true);
   }).catch(function(){
     tilawatStatus('Ayah nahi aayi — internet check karke dobara try karo.');
   });
 }
-function checkTilawat(spoken){
+function scoreTilawat(spoken){
   var verse = tilawatState.verse;
-  if(!verse) return;
   var isArabic = /[\u0600-\u06FF]/.test(spoken||'');
   var spokenWords = (isArabic ? normArabic(spoken) : normRoman(spoken)).split(' ').filter(Boolean);
   var targets = verse.words.map(function(w){
@@ -3868,24 +3878,87 @@ function checkTilawat(spoken){
     results.push(ok);
     if(ok) matched++;
   });
+  var total = targets.filter(Boolean).length || 1;
+  return {results:results, matched:matched, total:total,
+    need:Math.max(1, Math.ceil(total*0.8)), pct:Math.round(matched/total*100)};
+}
+function advanceTilawat(sc){
+  tilawatState.done.push({surah:tilawatState.surah, ayah:tilawatState.ayah,
+    verse:tilawatState.verse, results:sc.results});
+  var meta = surahMeta(tilawatState.surah);
+  if(meta && tilawatState.ayah < meta.verses){
+    tilawatStatus('Ayah '+tilawatState.ayah+' ho gayi ('+sc.pct+'% sahi) — agli ayah khud neeche aa gayi, padhte raho.');
+    loadTilawat(tilawatState.surah, tilawatState.ayah + 1, true);
+  } else {
+    tilawatState.verse = null; renderTilawat();
+    tilawatStatus('Surah poori ho gayi. MashaAllah!');
+    stopTilawatMic();
+  }
+}
+function checkTilawat(spoken, forceAdvance, fromBuffer){
+  if(!tilawatState.verse){ if(!fromBuffer) tilawatState.buffer = spoken; return; }
+  var sc = scoreTilawat(spoken);
   document.querySelectorAll('[data-tw]').forEach(function(el){
     var i = +el.getAttribute('data-tw');
-    el.classList.toggle('ok', !!results[i]);
-    el.classList.toggle('bad', !results[i]);
+    el.classList.toggle('ok', !!sc.results[i]);
+    el.classList.toggle('bad', !sc.results[i]);
   });
-  var total = targets.filter(Boolean).length || 1;
-  var need = Math.max(1, Math.ceil(total * 0.8));
-  var pct = Math.round(matched/total*100);
-  if(matched >= need){
-    tilawatStatus('MashaAllah, sahi padha ('+pct+'%) — agli line aa rahi hai…');
-    var meta = surahMeta(tilawatState.surah);
-    setTimeout(function(){
-      if(meta && tilawatState.ayah < meta.verses)
-        loadTilawat(tilawatState.surah, tilawatState.ayah + 1);
-      else tilawatStatus('Surah poori ho gayi. MashaAllah!');
-    }, 1400);
+  if(sc.matched >= sc.need || forceAdvance){
+    tilawatState.buffer = '';
+    advanceTilawat(sc);
   } else {
-    tilawatStatus('Abhi '+pct+'% sahi hai — laal shabd dekh kar yehi line dobara padho.');
+    tilawatStatus('Abhi '+sc.pct+'% sahi hai — laal shabd dekh kar yehi ayah phir padho, sun raha hoon.');
+  }
+}
+function stopTilawatMic(){
+  tilawatState.wantListen = false;
+  if(tilawatState.recog){ try{ tilawatState.recog.stop(); }catch(e){} }
+  var btn = document.getElementById('tilawat-mic');
+  if(btn) btn.innerHTML = icon('play',18) + 'Mic se padho';
+}
+function startTilawatMic(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    tilawatStatus('Is browser/app mein mic se sunna available nahi hai — Chrome mein kholo, ya neeche likh kar check karo.');
+    return;
+  }
+  tilawatState.wantListen = true;
+  var recog = new SR();
+  tilawatState.recog = recog;
+  recog.lang = 'ar-SA';
+  recog.continuous = true;
+  recog.interimResults = true;
+  recog.maxAlternatives = 1;
+  recog.onstart = function(){
+    tilawatState.listening = true;
+    var btn = document.getElementById('tilawat-mic');
+    if(btn) btn.innerHTML = icon('pause',18) + 'Sunna band karo';
+    tilawatStatus('Sun raha hoon… padhte raho, ayah ke baad ayah khud neeche aayegi.');
+  };
+  recog.onresult = function(e){
+    var interim = '';
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal) tilawatState.buffer += e.results[i][0].transcript + ' ';
+      else interim += e.results[i][0].transcript;
+    }
+    if(tilawatState.buffer.trim()) checkTilawat(tilawatState.buffer, false, true);
+    else if(interim) tilawatStatus('Suna: ' + interim);
+  };
+  recog.onerror = function(e){
+    if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){
+      stopTilawatMic();
+      tilawatStatus('Mic ki permission nahi mili — browser mein mic allow karo, ya likh kar check karo.');
+    }
+    /* no-speech/aborted: onend khud dobara chalu karega */
+  };
+  recog.onend = function(){
+    tilawatState.listening = false;
+    if(tilawatState.wantListen){
+      setTimeout(function(){ if(tilawatState.wantListen) startTilawatMic(); }, 350);
+    }
+  };
+  try { recog.start(); } catch(e){
+    if(tilawatState.wantListen) setTimeout(startTilawatMic, 600);
   }
 }
 function bindTilawat(){
@@ -3908,56 +3981,23 @@ function bindTilawat(){
   });
   document.getElementById('tilawat-type-btn').addEventListener('click', function(){
     var v = document.getElementById('tilawat-type').value;
-    if(v.trim()) checkTilawat(v);
+    if(v.trim()){ checkTilawat(v, true); document.getElementById('tilawat-type').value=''; }
     else tilawatStatus('Pehle kuch likho, phir check karo.');
   });
   document.getElementById('tilawat-demo-ok').addEventListener('click', function(){
     if(tilawatState.verse)
-      checkTilawat(tilawatState.verse.words.map(function(w){ return w.ar; }).join(' '));
+      checkTilawat(tilawatState.verse.words.map(function(w){ return w.ar; }).join(' '), true);
   });
   document.getElementById('tilawat-demo-bad').addEventListener('click', function(){
     if(tilawatState.verse){
       var half = Math.max(1, Math.floor(tilawatState.verse.words.length/2));
       checkTilawat(tilawatState.verse.words.slice(0,half)
-        .map(function(w){ return w.ar; }).join(' '));
+        .map(function(w){ return w.ar; }).join(' '), true);
     }
   });
   document.getElementById('tilawat-mic').addEventListener('click', function(){
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if(!SR){
-      tilawatStatus('Is browser/app mein mic se sunna available nahi hai — Chrome mein kholo, ya neeche likh kar check karo.');
-      return;
-    }
-    if(tilawatState.listening && tilawatState.recog){ tilawatState.recog.stop(); return; }
-    var recog = new SR();
-    tilawatState.recog = recog;
-    recog.lang = 'ar-SA';
-    recog.interimResults = true;
-    recog.maxAlternatives = 1;
-    var finalText = '';
-    recog.onstart = function(){
-      tilawatState.listening = true;
-      tilawatStatus('Sun raha hoon… ayah padho.');
-    };
-    recog.onresult = function(e){
-      var interim = '';
-      for(var i=e.resultIndex;i<e.results.length;i++){
-        if(e.results[i].isFinal) finalText += e.results[i][0].transcript + ' ';
-        else interim += e.results[i][0].transcript;
-      }
-      tilawatStatus('Suna: ' + (finalText + interim));
-    };
-    recog.onerror = function(e){
-      tilawatState.listening = false;
-      tilawatStatus(e.error === 'not-allowed'
-        ? 'Mic ki permission nahi mili — browser mein mic allow karo, ya likh kar check karo.'
-        : 'Mic se sunna nahi ho paya ('+e.error+') — dobara try karo ya likh kar check karo.');
-    };
-    recog.onend = function(){
-      tilawatState.listening = false;
-      if(finalText.trim()) checkTilawat(finalText);
-    };
-    try { recog.start(); } catch(e){ tilawatStatus('Mic shuru nahi hua — dobara try karo.'); }
+    if(tilawatState.wantListen){ stopTilawatMic(); tilawatStatus('Sunna band ho gaya.'); }
+    else startTilawatMic();
   });
   loadTilawat(startSurah, 1);
 }
@@ -4067,12 +4107,6 @@ function renderDailyVerse(verse, meta){
   var dailyScene = sceneForVerse(verse, dailyState.surah);
   var dailyMeta = SCENE_META[dailyScene.category];
   b.innerHTML =
-    '<button type="button" class="scene-strip" style="margin-top:.75rem" data-manzar="'+dailyState.surah+':'+dailyState.ayah+'" '+
-      'aria-label="Aaj ki ayat ka manzar: '+esc(dailyMeta.hi)+'. Manzar mein utarne ke liye tap karo">'+
-      sceneVideoHtml(dailyScene.category, dailyState.surah*1000+dailyState.ayah, null, dailyScene.variant)+
-      '<span class="shade"></span><span class="cap"><span class="scene-chip glass">'+
-      '<span class="dot" style="background:'+dailyMeta.grad+'">'+icon('sparkle',13)+'</span>'+esc(dailyMeta.hi)+'</span>'+
-      '<span style="flex:1"></span><span class="manzar-open glass-soft">'+icon('eye',13)+'Manzar mein utro</span></span></button>'+
     '<div>'+wordsHtml(verse,{surah:dailyState.surah,animate:true,hlKey:'demo',
       scale:Math.max(state.settings.fontScale,1.05)})+'</div>'+
     romanLineHtml(verse)+
@@ -4081,7 +4115,6 @@ function renderDailyVerse(verse, meta){
     '<div class="daily-cta">'+
       '<button type="button" class="btn-gold" id="daily-play" data-play-btn="demo" data-with-label="1" aria-label="Aaj ki ayat suno, shabd chamkega">'+
         icon('play',18)+'<span data-play-label>Suno</span></button>'+
-      '<button type="button" class="btn-ghost" id="daily-manzar" aria-label="Aaj ki ayat ke manzar mein utro">'+icon('eye',18)+'Manzar</button>'+
       '<button type="button" class="btn-ghost" data-open-surah="'+dailyState.surah+'" data-open-ayah="'+dailyState.ayah+'">Poori surah kholo '+icon('arrowR',17)+'</button>'+
       '<button type="button" class="btn-ghost" data-share-card="'+dailyState.surah+':'+dailyState.ayah+'">'+icon('share',17)+'Tasveer bhejo</button>'+
     '</div>'+
@@ -4090,9 +4123,6 @@ function renderDailyVerse(verse, meta){
     stopDailyCycle();
     if(Player.key === 'demo') Player.toggle();
     else Player.playVerse(dailyState.surah, dailyState.ayah, verse, {key:'demo'});
-  });
-  document.getElementById('daily-manzar').addEventListener('click', function(){
-    openManzar(dailyState.surah, dailyState.ayah);
   });
   observeSceneVideos(b);
   startDailyCycle();
@@ -4536,17 +4566,6 @@ function renderVerses(surahId, data){
         'aria-label="Ayah '+verse.n+' ki tasveer bana kar bhejo">'+icon('share',18)+'</button>'+
       '<button type="button" class="mini-btn play" data-verse-play="'+surahId+':'+verse.n+'" data-play-btn="v'+surahId+':'+verse.n+'" data-icon-size="18" '+
         'aria-label="Ayah '+verse.n+' ki tilawat suno">'+icon('play',18)+'</button></div>';
-    if(s.showAnimations){
-      html += '<button type="button" class="scene-strip" data-manzar="'+surahId+':'+verse.n+'" '+
-        'aria-label="Ayah '+verse.n+' ka manzar: '+esc(sceneMeta.hi)+'. Manzar mein utarne ke liye tap karo">'+
-        sceneVideoHtml(scene.category, surahId*1000+verse.n, null, scene.variant)+
-        '<span class="shade"></span><span class="cap">'+
-        '<span class="scene-chip glass"><span class="dot" style="background:'+sceneMeta.grad+'">'+icon('sparkle',13)+'</span>'+
-        '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(sceneMeta.hi)+
-        (scene.matched ? ' <span class="matched">— “'+esc(scene.matched)+'”</span>' : '')+'</span></span>'+
-        '<span style="flex:1"></span><span class="manzar-open glass-soft">'+icon('eye',13)+'Manzar mein utro</span>'+
-        '</span></button>';
-    }
     html += wordsHtml(verse,{surah:surahId,hlKey:'v'+surahId+':'+verse.n});
     html += romanLineHtml(verse);
     if((s.showHindi && verse.hindi) || (s.showEnglish && verse.english)){
@@ -4703,7 +4722,6 @@ function openLearn(surahId, ayahNo, startWord){
         '<div class="overlay-cta">'+
           '<button type="button" class="btn-ghost" id="ln-prev" '+(idx<=0?'disabled style="opacity:.4"':'')+'>'+icon('chevL',17)+'Pichhla shabd</button>'+
           '<button type="button" class="btn-gold" id="ln-play">'+icon('play',18)+'Shabd suno</button>'+
-          '<button type="button" class="btn-ghost" id="ln-manzar">'+icon('eye',17)+'Manzar</button>'+
           (idx < verse.words.length-1
             ? '<button type="button" class="btn-gold" id="ln-next">Agla shabd '+icon('arrowR',17)+'</button>'
             : (ayahNo < data.verses.length && !data.fallbackOnly
@@ -4714,7 +4732,6 @@ function openLearn(surahId, ayahNo, startWord){
       refreshMusicButtons();
       document.getElementById('ov-close').addEventListener('click', closeOverlay);
       document.getElementById('ln-play').addEventListener('click', function(){ playWord(word); });
-      document.getElementById('ln-manzar').addEventListener('click', function(){ openManzar(surahId, ayahNo); });
       var pv=document.getElementById('ln-prev'), nx=document.getElementById('ln-next');
       if(pv) pv.addEventListener('click', function(){ if(idx>0){ idx--; render(); } });
       if(nx) nx.addEventListener('click', function(){ idx++; render(); playWord(verse.words[idx]); });
